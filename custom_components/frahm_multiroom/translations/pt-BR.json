@@ -1,0 +1,36 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "title": "Adicionar multiroom Frahm",
+        "description": "Escolha um multiroom encontrado na rede ({found} encontrado(s)) ou digite o IP do produto.",
+        "data": { "host": "IP do multiroom" },
+        "data_description": { "host": "Ex.: 192.168.0.50. Veja o IP no app Frahm ou no roteador." }
+      },
+      "password": {
+        "title": "Senha do multiroom",
+        "description": "O multiroom em {host} está protegido por senha (4 caracteres, a mesma do app Frahm).",
+        "data": { "password": "Senha" }
+      },
+      "discovery_confirm": {
+        "title": "Multiroom Frahm encontrado",
+        "description": "Adicionar o {name} em {host}?"
+      },
+      "reauth_confirm": {
+        "title": "Nova senha do multiroom",
+        "description": "O multiroom em {host} recusou a senha. Digite a senha atual.",
+        "data": { "password": "Senha" }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível falar com o multiroom nesse IP.",
+      "invalid_auth": "Senha incorreta."
+    },
+    "abort": {
+      "already_configured": "Este multiroom já está configurado (o IP foi atualizado).",
+      "cannot_connect": "Não foi possível falar com o multiroom.",
+      "reauth_successful": "Senha atualizada."
+    }
+  }
+}

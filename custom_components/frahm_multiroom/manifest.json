@@ -1,0 +1,23 @@
+{
+  "domain": "frahm_multiroom",
+  "name": "Frahm Multiroom",
+  "after_dependencies": [
+    "frontend",
+    "http"
+  ],
+  "codeowners": [
+    "@frahmoficialdev-dev"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/frahmoficialdev-dev/frahm-homeassistant",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/frahmoficialdev-dev/frahm-homeassistant/issues",
+  "requirements": [],
+  "ssdp": [
+    {
+      "st": "urn:schemas-upnp-org:device:Frahm_multiroom:1"
+    }
+  ],
+  "version": "0.1.0"
+}
