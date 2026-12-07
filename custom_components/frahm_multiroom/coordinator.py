@@ -73,6 +73,7 @@ class FrahmCoordinator(DataUpdateCoordinator[FrahmState]):
         self.player_entities: dict[int, str] = {}
         self._last_rediscover = -REDISCOVER_COOLDOWN
         self._rediscovering = False
+        self._failures = 0
 
     @property
     def info(self) -> FrahmInfo:
@@ -80,13 +81,19 @@ class FrahmCoordinator(DataUpdateCoordinator[FrahmState]):
 
     async def _async_update_data(self) -> FrahmState:
         try:
-            return await self.api.get_state()
+            state = await self.api.get_state()
         except FrahmConnectionError as err:
+            self._failures += 1
+            if self.data is not None and self._failures == 1:
+                _LOGGER.debug("Falha temporária em %s, mantendo o último estado: %s", self.api.host, err)
+                return self.data
             if self.data is not None:
                 self.hass.async_create_task(self.async_rediscover(reload=True))
             raise UpdateFailed(f"Sem resposta do multiroom em {self.api.host}: {err}") from err
         except FrahmError as err:
             raise UpdateFailed(f"Sem resposta do multiroom em {self.api.host}: {err}") from err
+        self._failures = 0
+        return state
 
     async def async_rediscover(self, reload: bool) -> str | None:
         if self._rediscovering or time.monotonic() - self._last_rediscover < REDISCOVER_COOLDOWN:

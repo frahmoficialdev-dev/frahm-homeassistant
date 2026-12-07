@@ -25,6 +25,7 @@ SSDP_PORT = 1900
 SSDP_ST = "urn:schemas-upnp-org:device:Frahm_multiroom:1"
 
 REQUEST_TIMEOUT = 10
+RETRY_DELAYS = (0.5, 1.5)
 NUM_INPUTS = 4
 
 
@@ -452,15 +453,29 @@ class FrahmApi:
 
     async def _get(self, path: str, params: dict[str, str] | None = None) -> tuple[int, Any]:
         url = self.base_url + path
-        try:
-            async with self._lock:
-                async with self._session.get(
-                    url, params=params, timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT)
-                ) as resp:
-                    body = await resp.read()
-                    status = resp.status
-        except (aiohttp.ClientError, asyncio.TimeoutError, OSError) as err:
-            raise FrahmConnectionError(f"{self.host}: {err!r}") from err
+        for attempt, delay in enumerate((*RETRY_DELAYS, None)):
+            try:
+                async with self._lock:
+                    async with self._session.get(
+                        url, params=params, timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT)
+                    ) as resp:
+                        body = await resp.read()
+                        status = resp.status
+            except (aiohttp.ClientConnectorError, asyncio.TimeoutError) as err:
+                raise FrahmConnectionError(f"{self.host}: {err!r}") from err
+            except (aiohttp.ClientError, OSError) as err:
+                if delay is None:
+                    raise FrahmConnectionError(f"{self.host}: {err!r}") from err
+                _LOGGER.debug("%s fechou a conexão (tentativa %d): %r", self.host, attempt + 1, err)
+                await asyncio.sleep(delay)
+                continue
+            if status == 503:
+                if delay is None:
+                    raise FrahmConnectionError(f"{self.host}: ocupado (HTTP 503)")
+                _LOGGER.debug("%s ocupado (tentativa %d)", self.host, attempt + 1)
+                await asyncio.sleep(delay)
+                continue
+            break
         text = body.decode("utf-8", errors="replace")
         try:
             data: Any = json.loads(text)
