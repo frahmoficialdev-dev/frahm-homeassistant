@@ -43,9 +43,385 @@ pela rede local, sem nuvem.
    **Adicionar integração → Frahm Multiroom** e escolha o produto ou digite o IP.
 3. Se o produto tiver senha, digite a mesma do app Frahm.
 
-## Cartão do painel
+## Painel de som
 
-A integração traz o cartão **Frahm: ambiente**, com o botão para juntar ambientes:
+<img src="images/painel-som.png" alt="Painel de som" width="800">
+
+1. Abra **Configurações → Painéis (Dashboards) → Adicionar painel → Novo painel do zero**, dê o nome **Som** e
+   marque **Mostrar no menu lateral**.
+2. Abra o painel **Som**, toque no lápis e depois em **⋮ → Editor de configuração bruta**.
+3. Apague o conteúdo, cole o código abaixo e toque em **Salvar**.
+4. Se o navegador mostrar "Custom element doesn't exist", recarregue a página (Ctrl+F5).
+
+O código usa os nomes de fábrica do MR6_2S (Ambiente A a F). Em outro modelo, troque `frahm_mr6_2s`
+pelo início dos nomes das suas entidades; no MR4, apague também as seções E e F.
+Se os ambientes já tinham outros nomes na instalação, troque os nomes das entidades (veja em
+**Configurações → Entidades**, buscando "frahm").
+
+<details>
+<summary>Código do painel</summary>
+
+```yaml
+title: Som
+views:
+  - title: Ambientes
+    path: ambientes
+    icon: mdi:speaker-multiple
+    type: sections
+    max_columns: 3
+    dense_section_placement: true
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Ambiente A
+            heading_style: title
+          - type: custom:frahm-player-card
+            entity: media_player.frahm_mr6_2s_ambiente_a
+            show_entity_picture: true
+            state_content:
+              - state
+              - multiroom
+              - media_title
+              - media_artist
+            features_position: bottom
+            features:
+              - type: media-player-playback
+              - type: media-player-volume-slider
+              - type: media-player-source
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_a_grave
+            name: Grave
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_a_agudo
+            name: Agudo
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: switch.frahm_mr6_2s_rele_a
+            name: Relé
+            grid_options:
+              columns: 12
+      - type: grid
+        cards:
+          - type: heading
+            heading: Ambiente B
+            heading_style: title
+          - type: custom:frahm-player-card
+            entity: media_player.frahm_mr6_2s_ambiente_b
+            show_entity_picture: true
+            state_content:
+              - state
+              - multiroom
+              - media_title
+              - media_artist
+            features_position: bottom
+            features:
+              - type: media-player-playback
+              - type: media-player-volume-slider
+              - type: media-player-source
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_b_grave
+            name: Grave
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_b_agudo
+            name: Agudo
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_lb
+            name: Volume L
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: number.frahm_mr6_2s_ambiente_lb
+                state_not: unavailable
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_rb
+            name: Volume R
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: number.frahm_mr6_2s_ambiente_rb
+                state_not: unavailable
+          - type: tile
+            entity: switch.frahm_mr6_2s_rele_b
+            name: Relé
+            grid_options:
+              columns: 12
+      - type: grid
+        cards:
+          - type: heading
+            heading: Ambiente C
+            heading_style: title
+          - type: custom:frahm-player-card
+            entity: media_player.frahm_mr6_2s_ambiente_c
+            show_entity_picture: true
+            state_content:
+              - state
+              - multiroom
+              - media_title
+              - media_artist
+            features_position: bottom
+            features:
+              - type: media-player-playback
+              - type: media-player-volume-slider
+              - type: media-player-source
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_c_grave
+            name: Grave
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_c_agudo
+            name: Agudo
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: switch.frahm_mr6_2s_rele_c
+            name: Relé
+            grid_options:
+              columns: 12
+      - type: grid
+        cards:
+          - type: heading
+            heading: Ambiente D
+            heading_style: title
+          - type: custom:frahm-player-card
+            entity: media_player.frahm_mr6_2s_ambiente_d
+            show_entity_picture: true
+            state_content:
+              - state
+              - multiroom
+              - media_title
+              - media_artist
+            features_position: bottom
+            features:
+              - type: media-player-playback
+              - type: media-player-volume-slider
+              - type: media-player-source
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_d_grave
+            name: Grave
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_d_agudo
+            name: Agudo
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_ld
+            name: Volume L
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: number.frahm_mr6_2s_ambiente_ld
+                state_not: unavailable
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_rd
+            name: Volume R
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: number.frahm_mr6_2s_ambiente_rd
+                state_not: unavailable
+          - type: tile
+            entity: switch.frahm_mr6_2s_rele_d
+            name: Relé
+            grid_options:
+              columns: 12
+      - type: grid
+        cards:
+          - type: heading
+            heading: Ambiente E
+            heading_style: title
+          - type: custom:frahm-player-card
+            entity: media_player.frahm_mr6_2s_ambiente_e
+            show_entity_picture: true
+            state_content:
+              - state
+              - multiroom
+              - media_title
+              - media_artist
+            features_position: bottom
+            features:
+              - type: media-player-playback
+              - type: media-player-volume-slider
+              - type: media-player-source
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_e_grave
+            name: Grave
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_e_agudo
+            name: Agudo
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: switch.frahm_mr6_2s_rele_e
+            name: Relé
+            grid_options:
+              columns: 12
+      - type: grid
+        cards:
+          - type: heading
+            heading: Ambiente F
+            heading_style: title
+          - type: custom:frahm-player-card
+            entity: media_player.frahm_mr6_2s_ambiente_f
+            show_entity_picture: true
+            state_content:
+              - state
+              - multiroom
+              - media_title
+              - media_artist
+            features_position: bottom
+            features:
+              - type: media-player-playback
+              - type: media-player-volume-slider
+              - type: media-player-source
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_f_grave
+            name: Grave
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_f_agudo
+            name: Agudo
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_lf
+            name: Volume L
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: number.frahm_mr6_2s_ambiente_lf
+                state_not: unavailable
+          - type: tile
+            entity: number.frahm_mr6_2s_ambiente_rf
+            name: Volume R
+            features_position: bottom
+            features:
+              - type: numeric-input
+                style: slider
+            grid_options:
+              columns: 6
+            visibility:
+              - condition: state
+                entity: number.frahm_mr6_2s_ambiente_rf
+                state_not: unavailable
+          - type: tile
+            entity: switch.frahm_mr6_2s_rele_f
+            name: Relé
+            grid_options:
+              columns: 12
+      - type: grid
+        cards:
+          - type: heading
+            heading: Produto
+            heading_style: title
+          - type: tile
+            entity: switch.frahm_mr6_2s_eco
+            name: Modo ECO
+            grid_options:
+              columns: 12
+```
+
+</details>
+
+Para um ambiente só, use o cartão **Frahm: ambiente**:
 
 ```yaml
 type: custom:frahm-player-card
