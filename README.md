@@ -16,14 +16,24 @@ pela rede local, sem nuvem.
 
 ## Requisitos
 
-- Home Assistant 2025.2 ou mais novo, com o [HACS](https://hacs.xyz).
+- Home Assistant 2025.2 ou mais novo.
+- Conta no GitHub (gratuita), pedida pelo Home Assistant ao adicionar o repositório.
 - Multiroom Frahm na mesma rede do Home Assistant.
 
 ## Instalação
 
-1. No Home Assistant abra **HACS → ⋮ → Repositórios personalizados**.
-2. Cole `https://github.com/frahmoficialdev-dev/frahm-homeassistant`, categoria **Integração**,
-   e clique em **Adicionar**.
+### Home Assistant 2026.11 ou mais novo (Marketplace)
+
+1. Abra **Configurações → Marketplace** (na primeira vez, aceite o aviso).
+2. No canto superior direito, toque em **Adicionar do link**, cole
+   `https://github.com/frahmoficialdev-dev/frahm-homeassistant` e toque em **Adicionar**.
+3. Abra **Frahm Multiroom**, toque em **Instalar** e reinicie se o Home Assistant pedir.
+
+### Versões anteriores (HACS)
+
+1. Instale o [HACS](https://hacs.xyz/docs/use/), se ainda não tiver.
+2. Abra **HACS → ⋮ → Repositórios personalizados**, cole o endereço acima, categoria
+   **Integração**, e clique em **Adicionar**.
 3. Procure **Frahm Multiroom**, clique em **Baixar** e reinicie o Home Assistant.
 
 ## Configuração
