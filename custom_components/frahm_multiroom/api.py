@@ -107,6 +107,7 @@ class FrahmInfo:
     has_password: bool
     num_outputs: int
     audio_link_id: int = 0
+    hardware: str = ""
 
     @property
     def unique_id(self) -> str:
@@ -227,6 +228,7 @@ def parse_info(status_ex: dict[str, Any], num_outputs: int | None = None) -> Fra
         has_password=str(status_ex.get("senha", "0")) == "1",
         num_outputs=num_outputs,
         audio_link_id=_int(status_ex.get("audio_link_id")),
+        hardware=str(status_ex.get("hardware") or ""),
     )
 
 

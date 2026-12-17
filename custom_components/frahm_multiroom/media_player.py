@@ -194,7 +194,10 @@ class FrahmMediaPlayer(FrahmEntity, MediaPlayerEntity):
 
     @property
     def volume_level(self) -> float:
-        return self.out.volume / 100
+        out = self.out
+        if out.stereo == 0:
+            return max(out.volume_l, out.volume_r) / 100
+        return out.volume / 100
 
     @property
     def is_volume_muted(self) -> bool:
@@ -239,9 +242,7 @@ class FrahmMediaPlayer(FrahmEntity, MediaPlayerEntity):
         await self.coordinator.async_group_command(self._output, stby=1)
 
     async def async_set_volume_level(self, volume: float) -> None:
-        await self.coordinator.async_group_command(
-            self._output, volume=max(0, min(100, round(volume * 100)))
-        )
+        await self.coordinator.async_set_volume(self._output, round(volume * 100))
 
     async def async_mute_volume(self, mute: bool) -> None:
         await self.coordinator.async_group_command(self._output, mute=1 if mute else 0)

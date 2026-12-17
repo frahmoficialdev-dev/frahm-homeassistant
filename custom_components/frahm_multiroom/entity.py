@@ -23,7 +23,7 @@ def device_info(coordinator: FrahmCoordinator) -> DeviceInfo:
         model_id=info.project,
         name=f"Frahm {info.model}",
         sw_version=f"{info.firmware} ({info.version})" if info.version else info.firmware,
-        hw_version=f"Geração {info.generation}",
+        hw_version=f"Geração {info.generation} (hardware {info.hardware})" if info.hardware else f"Geração {info.generation}",
         serial_number=info.mac,
         configuration_url=coordinator.api.base_url,
     )

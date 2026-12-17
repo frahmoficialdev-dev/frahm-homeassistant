@@ -17,6 +17,9 @@ from homeassistant.helpers.selector import (
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
 )
 
 try:
@@ -29,6 +32,10 @@ from .api import FrahmApi, FrahmAuthError, FrahmError, FrahmInfo, parse_info
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
+
+PASSWORD_SCHEMA = vol.Schema(
+    {vol.Required(CONF_PASSWORD): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))}
+)
 
 
 class FrahmConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -115,7 +122,7 @@ class FrahmConfigFlow(ConfigFlow, domain=DOMAIN):
                 return self._create(password)
         return self.async_show_form(
             step_id="password",
-            data_schema=vol.Schema({vol.Required(CONF_PASSWORD): str}),
+            data_schema=PASSWORD_SCHEMA,
             errors=errors,
             description_placeholders={"host": self._host or ""},
         )
@@ -165,7 +172,7 @@ class FrahmConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Required(CONF_PASSWORD): str}),
+            data_schema=PASSWORD_SCHEMA,
             errors=errors,
             description_placeholders={"host": self._host or ""},
         )

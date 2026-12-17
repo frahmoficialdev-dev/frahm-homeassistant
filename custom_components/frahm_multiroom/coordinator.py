@@ -232,6 +232,23 @@ class FrahmCoordinator(DataUpdateCoordinator[FrahmState]):
             return
         await self.async_command([output, *slaves], **params)
 
+    async def async_set_volume(self, output: int, volume: int) -> None:
+        volume = max(0, min(100, volume))
+        targets = [output, *self.data.slaves_of(output)]
+        stereo = [t for t in targets if self.data.outputs[t].stereo != 0]
+        if stereo:
+            await self.async_command(stereo if len(stereo) > 1 else stereo[0], volume=volume)
+        for t in targets:
+            out = self.data.outputs[t]
+            if out.stereo != 0:
+                continue
+            top = max(out.volume_l, out.volume_r)
+            if top > 0:
+                left, right = round(volume * out.volume_l / top), round(volume * out.volume_r / top)
+            else:
+                left = right = volume
+            await self.async_command(t, volume_esq=left, volume_dir=right)
+
     async def async_join(self, master: int, members: list[int]) -> None:
         members = [m for m in members if m != master]
         if not members:
